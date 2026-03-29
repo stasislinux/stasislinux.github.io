@@ -54,9 +54,9 @@
 
 <p>Inspired by KISS, Oasis, Artix, and Nix.</p>
 
-<p>KISS. Per-package recipes. Upstream build systems. configure, make, install. One recipe, one command. Stasis keeps that workflow but replaces shell with Lua and cuts down what a recipe is allowed to do.</p>
+<p>KISS. Per-package recipes. Upstream build systems. configure, make, install. Stasis keeps that workflow but replaces shell with Lua and cuts down what a recipe is allowed to do.</p>
 
-<p>Oasis. Static musl userspace. Samurai replaces make and configure. Stasis keeps the static base but stays with the KISS workflow: configure, make, install.</p>
+<p>Oasis. Static musl userspace. Samurai replaces make and configure. Stasis keeps the static base but stays with the KISS workflow: configure, make, install. Both use Lua - Oasis to generate Ninja manifests, Stasis to drive configure and make.</p>
 
 <p>Nix. Content-hash caching. Clean build environments. Fixed toolchain. Rebuilds that check whether the system can build itself from its own tools. Stasis wants the same end without the store model, derivations, its own language, or PATH/env hacks.</p>
 
