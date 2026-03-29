@@ -7,7 +7,7 @@ body {
   line-height: 1.6;
   font-size: 0.85rem;
   min-height: 100vh;
-  padding-left: 200px;
+  padding-left: 288px;
 }
 
 a { color: #2020c0; }
@@ -17,7 +17,7 @@ aside {
   position: fixed;
   top: 0;
   left: 0;
-  width: 200px;
+  width: 288px;
   height: 100vh;
   overflow-y: auto;
   padding: 1rem;
@@ -28,8 +28,8 @@ aside {
 }
 
 .logo {
-  width: 160px;
-  height: 160px;
+  width: 256px;
+  height: 256px;
 }
 
 aside h1 {
@@ -50,7 +50,13 @@ nav {
 }
 
 nav a {
-  padding: 0.2rem 0;
+  padding: 0.3rem 0.5rem;
+  text-decoration: none;
+  transition: background 0.15s;
+}
+
+nav a:hover {
+  background: #f0f0f0;
 }
 
 .logo-link { text-decoration: none; }
@@ -132,6 +138,7 @@ footer p:first-child { font-style: italic; color: #555; margin-bottom: 0.3rem; }
   a { color: #7070ff; }
   a:hover { color: #9090ff; }
   aside { border-right-color: #333; }
+  nav a:hover { background: #222; }
   aside h1 { color: #e0e0e0; }
   .sidebar-links { border-top-color: #333; }
   .subtitle { color: #888; }

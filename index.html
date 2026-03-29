@@ -15,8 +15,8 @@
     <a href="#compass">Compass</a>
     <a href="#principles">Principles</a>
     <a href="#credits">Credits</a>
-    <a href="#artwork">Artwork</a>
     <a href="#community">Community</a>
+    <a href="#artwork">Artwork</a>
     <a href="#legal">Legal</a>
     <a href="#license">License</a>
   </nav>
@@ -27,7 +27,7 @@
 
 <main>
 
-<p>Stasis is like a traditional GNU/Linux vessel, setting sail by the skarnet lighthouse, built in the KISS tradition, navigating by Lua charts and steering toward the far shore of Oasis.</p>
+<p class="subtitle"><b><a href="https://codeberg.org/sta_sis">Stasis</a></b> is a traditional GNU/Linux distribution, setting sail by the skarnet lighthouse, built in the KISS tradition, navigating by Lua charts and steering toward the far shore of Oasis.</p>
 
 <hr>
 
@@ -52,37 +52,47 @@
                traditional / direct admin
 </pre>
 
-<p>Inspired by KISS, Oasis, Artix, and Nix.</p>
+<p>Stasis did not appear from nowhere. It stands on the shoulders of projects that refused to accept the status quo.</p>
 
 <p>KISS. Per-package recipes. Upstream build systems. configure, make, install. Stasis keeps that workflow but replaces shell with Lua and cuts down what a recipe is allowed to do.</p>
 
-<p>Oasis. Static musl userspace. Samurai replaces make and configure. Stasis keeps the static base but stays with the KISS workflow. configure, make, install. Both use Lua. Oasis generates Ninja manifests. Stasis drives configure and make.</p>
+<p>Oasis. Static musl userspace. Oasis uses samurai and Ninja-based build generation instead of the usual configure and make flow. Stasis keeps the static base but stays with the KISS workflow. configure, make, install. Both use Lua. Oasis generates Ninja manifests. Stasis drives configure and make.</p>
 
-<p>Nix. Content-hash caching. Clean build environments. Fixed toolchain. Rebuilds that check whether the system can build itself from its own tools. Stasis wants the same end without the store model, derivations, its own language, or PATH/env hacks.</p>
+<p>Nix. Clean build environments. Fixed toolchain. The system builds itself from its own tools. Stasis wants the same end without the store model, derivations, its own language, or PATH/env hacks.</p>
 
-<p>Artix. s6 for init and service supervision. No systemd. Stasis is closer to traditional Unix admin than Nix, and closer to GNU userland than Oasis or KISS. bash, coreutils, grep, sed, gawk, findutils, tar, make. Familiar tools without the usual runtime sprawl. The base stays static.</p>
+<p>Artix. s6 for init and service supervision. No systemd. Stasis is closer to traditional Unix admin than Nix, and closer to GNU userland than Oasis or KISS. bash, coreutils, grep, sed, gawk, findutils, tar, make. Familiar tools. The base stays static.</p>
 
 <hr>
 
-<h2 id="principles">Principles</h2>
+<h2 id="principles">First Principles</h2>
 
-<p>Simplicity. Static musl C binaries. Source-based builds. No package manager. No runtime shared libraries. No systemd. No logind. No udev. No D-Bus. No polkit. No PAM. No desktop environments. No dependency hell. Mutable state lives where it should. /etc, /home, /var. The running system is operated normally. No store model. No functional programming language. No PATH/env hacks. Anyone who can operate a standard Linux or Unix system can operate this one.</p>
+<p>Simplicity. Static musl C binaries. Source-based builds. No package manager. No runtime shared libraries. No systemd. No logind. No udev. No D-Bus. No polkit. No PAM. No desktop environments. No dependency hell. Mutable state lives where it should. /etc, /home, /var. Anyone who can operate a standard Linux or Unix system can operate this one.</p>
 
 <p>Sovereignty. Radical simplicity leads to radical ownership. Drastic tradeoffs are made until one person can wrap their head around the whole thing. Stasis aims to be one of the few distributions a single person can own, maintain, and develop alone. No corporation. No team required. The operator understands the code. The operator owns the code. The code does not own the operator.</p>
 
-<p>Decentralization and Resilience. Centralized software is avoided. systemd is the obvious example. It absorbs everything it touches until the only choice is total adoption. Releases are git tags. Upgrades are rebuilds from a known commit. Every Stasis system comes with tooling to self-host all upstream sources. Most distributions die when their upstream dies. Stasis ships the tools to mirror every source tarball locally. Full rebuilds, airgapped installs, LAN bootstrapping. No network required. Stasis aims to be the last distro standing.</p>
+<p>Decentralization and Resilience. Decentralized technology that scales wins. DNS. Email. IRC. Git. BitTorrent. These protocols survived because no single entity controls them. Stasis favors the same pattern. Centralized software is avoided. systemd is the obvious example. It absorbs everything it touches until the only choice is total adoption. Every Stasis system comes with tooling to self-host all upstream sources. Most distributions die when their upstream dies. Stasis ships the tools to mirror every source tarball locally. Full rebuilds, airgapped installs, LAN bootstrapping. No network required. i2p is on the horizon for censorship resilience. Stasis aims to be among the last distros standing.</p>
 
 <p>Pragmatism. GNU/Linux x86_64 today. i386, MIPS, PowerPC32, and ARM(v4t+) are planned. GNU/Linux itself is pragmatism. GNU coreutils may be bloated but they are the most commonly found and familiar tools on the planet. Linux because Linus himself is the most famously pragmatic developer alive. GNU GRUB is the bootloader. Not elegant. Not slim. But it boots more hardware than anything else out there. Any future efforts by Canonical or Red Hat to lock down or gut the GRUB codebase reducing hardware support will be resisted. Easy access to binary blobs and firmware for hardware support without arcane methods is pragmatism. Self-righteous gatekeeping over firmware purity does not help the common man own and operate his computer.</p>
 
 <p>Versatility. A general purpose C/C++ operating system with a fully self-hosting toolchain. The system must rebuild itself from its own tools. A distribution that cannot build itself depends on someone else's infrastructure to exist.</p>
 
+<p>Read the <a href="https://suckless.org/philosophy/">suckless philosophy</a>.</p>
+
 <hr>
 
 <h2 id="credits">Credits</h2>
 
-<p class="subtitle">None of this would exist without them.</p>
+<p>None of this would exist without them.</p>
 
 <p><a href="https://sta.li">sta.li</a> / <a href="https://github.com/oasislinux/oasis">Oasis</a> / <a href="https://kisscommunity.org/">KISS</a> / <a href="https://suckless.org/philosophy/">suckless</a> / <a href="https://skarnet.org">skarnet</a> / <a href="https://musl.libc.org">musl</a> / <a href="https://www.gnu.org">GNU</a> / <a href="https://kernel.org">Linux</a></p>
+
+<hr>
+
+<h2 id="community">Community</h2>
+
+<p>There is no official community. Stasis does not need one. Users are encouraged to form their own using the protocols listed under Decentralization and Resilience above.</p>
+
+<p>Questions, patches, security disclosures. <a href="mailto:anastasis@stasislinux.org">anastasis@stasislinux.org</a></p>
 
 <hr>
 
@@ -97,21 +107,13 @@
 
 <hr>
 
-<h2 id="community">Community</h2>
-
-<p>There is no official community yet. If you are using Stasis or want to talk about it, reach out. An IRC channel or mailing list may happen when there is demand.</p>
-
-<p>Questions, patches, security disclosures. <a href="mailto:anastasis@stasislinux.org">anastasis@stasislinux.org</a></p>
-
-<hr>
-
 <h2 id="legal">Legal</h2>
 
-<p>Stasis is upstream source code and build logic. It is not a consumer platform, hosted service, or finished product. No installer, no ISO, no binary distribution, no telemetry, no hosted accounts, no app store, no child-facing marketing, no claims of consumer readiness.</p>
+<p>Stasis is source code and build logic. Nothing more. Not a consumer platform. Not a hosted service. Not a finished product. No installer. No ISO. No binary distribution. No telemetry. No accounts. No app store.</p>
 
-<p>Compliance obligations belong to whoever packages, distributes, hosts, sells, or operates a finished product built from it. Age verification, identity, app store, telecom, consumer protection, regional distribution. All of that is on you.</p>
+<p>Compliance is the responsibility of whoever ships a product built from it. Age verification, identity, app store, telecom, consumer protection, regional distribution. All of it.</p>
 
-<p>If the internet is the highway, Stasis is not a car. It is a components list, a workshop, and a manual for building one. It is designed to function fully without the internet as a required component. You assemble the system yourself, to your own specification, for your own lawful requirements. Any duties tied to distribution, deployment, or operation belong to you, not the upstream codebase.</p>
+<p>Stasis is not a car. It is the parts list, the workshop, and the manual. It is designed to function without the internet. The operator assembles the system to their own specification for their own lawful requirements.</p>
 
 <p>This codebase is provided for research, study, and experimentation. Licensed under MIT, as is, no warranties. To the fullest extent permitted by law it is also published as expressive source code. Stasis is the work of one guy in a garage. Not a corporation, platform vendor, or compliance department.</p>
 
@@ -130,8 +132,7 @@
 <hr>
 
 <footer>
-  <p>Copyright &copy; <script>document.write(new Date().getFullYear())</script><noscript>2026</noscript> Stasis Linux contributors.</p>
-  <p>The Stasis Linux name and logo are recognized trademarks. Some rights reserved.</p>
+  <p>Copyright &copy; <script>document.write(new Date().getFullYear())</script><noscript>2026</noscript> Stasis Linux.</p>
   <p>The registered trademark Linux&reg; is used pursuant to a sublicense from LMI, the exclusive licensee of Linus Torvalds, owner of the mark on a world-wide basis.</p>
 </footer>
 
