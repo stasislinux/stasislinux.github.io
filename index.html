@@ -1,0 +1,146 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Stasis Linux</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<header>
+  <img src="assets/logo_cartoon.png" alt="Stasis" class="logo">
+  <h1>Stasis Linux</h1>
+  <p><a href="https://codeberg.org">Source Code</a> / <a href="mailto:anastasis@stasislinux.org">Contact</a></p>
+  <p>Stasis is like a traditional GNU/Linux vessel, setting sail by the skarnet lighthouse, built in the KISS tradition, navigating by Lua charts and steering toward the far shore of Oasis.</p>
+</header>
+
+<nav>
+  <a href="#compass">Compass</a>
+  <a href="#contra">Contra Arch Linux</a>
+  <a href="#credits">Credits</a>
+  <a href="#branding">Branding</a>
+  <a href="#license">License</a>
+</nav>
+
+<hr>
+
+<p>GNU/Linux for amd64. s6 init. Static musl C binaries. Source-based builds. Lua declarative recipes. Reproducible. Deterministic.</p>
+
+<p>No package manager. No runtime shared libraries. No systemd. No logind. No udev. No D-Bus. No polkit. No PAM. No desktop environments. No dependency hell.</p>
+
+
+<hr>
+
+<h2 id="compass">Compass</h2>
+
+<pre>
+                declarative / hermetic
+                         ^
+                         |
+                         |            Nix
+                         |
+ mutable / dynamic  &lt;----+----&gt;  sealed / static
+ conventional distro     |       artifact output
+                         |
+                         |                 Oasis
+                         |          Stasis
+                         |    KISS
+                         |
+ Debian      Arch  Artix |
+                         v
+               traditional / direct admin
+</pre>
+
+<p>Inspired by KISS, Oasis, Artix, and Nix.</p>
+
+<p>KISS. Per-package recipes. Upstream build systems. configure, make, install. One recipe, one command.</p>
+<p>Stasis keeps that workflow but replaces shell with Lua and cuts down what a recipe is allowed to do.</p>
+
+<p>Oasis. Static musl userspace. No shared libraries on the rootfs. No dynamic linker. No package manager.</p>
+<p>Stasis takes the static base but keeps per-package builds and stock musl.</p>
+
+<p>Nix. Content-hash caching. Clean build environments. Fixed toolchain. Rebuilds that check whether the system can build itself from its own tools.</p>
+<p>Stasis wants the same end without the store model, derivations, or its own language.</p>
+
+<p>Artix. s6 for init and service supervision. No systemd.</p>
+
+<p>Stasis is closer to traditional Unix admin than Nix, and closer to GNU userland than Oasis or KISS. bash, coreutils, grep, sed, gawk, findutils, tar, make. Familiar tools without the usual runtime sprawl. The base stays static.</p>
+
+<hr>
+
+<h2 id="contra">Contra Arch Linux</h2>
+
+<p>Arch has five principles. Stasis is built against most of them.</p>
+
+<p>On simplicity. Arch keeps upstream defaults and patches lightly. Stasis does not have that luxury. Upstream assumes shared libraries, dynamic linking, and a package manager. Stasis strips those assumptions out. That means more work in recipes and less mess at runtime.</p>
+<p>Arch avoids GUI admin tools. So does Stasis. Edit text files in /etc. Done.</p>
+
+<p>On modernity. If modernity means systemd, udev, initramfs, rolling churn, and a moving base, then Stasis rejects modernity.</p>
+<p>s6 runs services. mdevd handles devices. The kernel is static. Packages carry their source URL, version, and hash in the recipe. Releases are git tags. Upgrades are rebuilds from a known commit. You will roll alone, building your own releases in pursuit of a stable tag. Ideally staying close to versions in a Debian stable release, reusing their security patches where applicable.</p>
+<p>Content-hash caching, deterministic builds, and scrubbed build environments are modern enough. None of that requires systemd.</p>
+
+<p>On pragmatism. Arch says it is pragmatic, not ideological. Fine. So is Stasis, up to a point.</p>
+<p>Binary firmware for hardware support is pragmatism. Shipping age-verification hooks and privacy-compromising defaults because the industry settled on them is not. That is surrender.</p>
+<p>Stasis accepts the cost of its design. Static musl means no glibc world, fewer prebuilt binaries, and less software. No package manager means upgrades are rebuilds. Declarative recipes mean fewer ad hoc escapes. Good. Limits are part of the design.</p>
+
+<p>On user centrality. Arch is built for a large user base. Wiki, AUR, forums, constant motion. Stasis is built to fit in one person's head with no user base in mind.</p>
+<p>One tree. One recipe format. One base system. No AUR. No package feed. If you want to change it, send a patch or fork it.</p>
+
+<p>On versatility. Stasis is general-purpose in the only sense that matters. It boots, builds, compiles, edits, serves, and administers. A full C/C++ musl toolchain and the GNU build system ship on the rootfs. It is a real operating system. It just has a narrower base and stricter rules.</p>
+<p>One init system. One C library. Static binaries only.</p>
+<p>Software that cannot be built static, such as a Steam chroot or a Firefox AppImage, goes in /sucks. Keep the rootfs clean.</p>
+
+<hr>
+
+<h2 id="credits">Credits</h2>
+
+<p class="subtitle">None of this would exist without them.</p>
+
+<p><a href="https://sta.li">sta.li</a> / <a href="https://github.com/oasislinux/oasis">Oasis</a> / <a href="https://kisscommunity.org/">KISS</a> / <a href="https://suckless.org/philosophy/">suckless</a> / <a href="https://skarnet.org">skarnet</a> / <a href="https://musl.libc.org">musl</a> / <a href="https://www.gnu.org">GNU</a> / <a href="https://kernel.org">Linux</a></p>
+
+<hr>
+
+<h2 id="branding">Branding</h2>
+
+<div class="branding">
+  <a href="assets/logo_cartoon.png" target="_blank"><img src="assets/logo_cartoon.png" alt="Cartoon" loading="lazy"></a>
+  <a href="assets/logo_oil.png" target="_blank"><img src="assets/logo_oil.png" alt="Oil" loading="lazy"></a>
+  <a href="assets/logo_canvas.png" target="_blank"><img src="assets/logo_canvas.png" alt="Canvas" loading="lazy"></a>
+  <a href="assets/logo_wave.png" target="_blank"><img src="assets/logo_wave.png" alt="Wave" loading="lazy"></a>
+</div>
+
+<hr>
+
+<h2 id="legal">Legal</h2>
+
+<p>Stasis is upstream source code and build logic. It is not a consumer platform, hosted service, or finished product. No installer, no ISO, no binary distribution, no telemetry, no hosted accounts, no app store, no child-facing marketing, no claims of consumer readiness.</p>
+
+<p>Compliance obligations, including age-verification, identity, app-store, telecom, consumer-protection, and regional distribution rules, are the responsibility of any party that packages, distributes, hosts, sells, or operates a finished product or service built from it.</p>
+
+<p>If the internet is the highway, Stasis is not a car. It is a components list, a workshop, and a manual for building one. It is designed to function fully without the internet as a required component. You assemble the system yourself, to your own specification, for your own lawful requirements. Any duties tied to distribution, deployment, or operation belong to you, not the upstream codebase.</p>
+
+<p>This codebase is provided for research, study, and experimentation and is licensed under the MIT License on an "as is" basis, without warranties or conditions of any kind, to the extent permitted by law. To the fullest extent permitted by law, it is also published as expressive source code. Stasis is the work of one guy in a garage, not a corporation, platform vendor, or compliance department.</p>
+
+<hr>
+
+<h2 id="license">MIT License</h2>
+
+<p>MIT</p>
+
+<p>Permission is hereby granted, free of charge, to any person obtaining a copy of this software and associated documentation files (the "Software"), to deal in the Software without restriction, including without limitation the rights to use, copy, modify, merge, publish, distribute, sublicense, and/or sell copies of the Software, and to permit persons to whom the Software is furnished to do so, subject to the following conditions:</p>
+
+<p>The above copyright notice and this permission notice shall be included in all copies or substantial portions of the Software.</p>
+
+<p>THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY, FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM, OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE SOFTWARE.</p>
+
+<hr>
+
+<footer>
+  <p>Copyright &copy; <script>document.write(new Date().getFullYear())</script><noscript>2026</noscript> Stasis Linux contributors.</p>
+  <p>The Stasis Linux name and logo are recognized trademarks. Some rights reserved.</p>
+  <p>The registered trademark Linux&reg; is used pursuant to a sublicense from LMI, the exclusive licensee of Linus Torvalds, owner of the mark on a world-wide basis.</p>
+</footer>
+
+</body>
+</html>
