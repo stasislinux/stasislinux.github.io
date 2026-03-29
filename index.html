@@ -57,11 +57,11 @@
 <p>KISS. Per-package recipes. Upstream build systems. configure, make, install. One recipe, one command.</p>
 <p>Stasis keeps that workflow but replaces shell with Lua and cuts down what a recipe is allowed to do.</p>
 
-<p>Oasis. Static musl userspace. No shared libraries on the rootfs. No dynamic linker. No package manager.</p>
-<p>Stasis takes the static base but keeps per-package builds and stock musl.</p>
+<p>Oasis. Static musl userspace. Samurai replaces make and configure.</p>
+<p>Stasis keeps the static base but stays with the KISS workflow: configure, make, install.</p>
 
 <p>Nix. Content-hash caching. Clean build environments. Fixed toolchain. Rebuilds that check whether the system can build itself from its own tools.</p>
-<p>Stasis wants the same end without the store model, derivations, or its own language.</p>
+<p>Stasis wants the same end without the store model, derivations, its own language, or PATH/env hacks.</p>
 
 <p>Artix. s6 for init and service supervision. No systemd.</p>
 
