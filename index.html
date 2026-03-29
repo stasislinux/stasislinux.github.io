@@ -52,15 +52,19 @@
                traditional / direct admin
 </pre>
 
-<p>Stasis did not appear from nowhere. It stands on the shoulders of projects that refused to accept the status quo.</p>
+<p>Stasis is a product of its influences.</p>
 
-<p>KISS. Per-package recipes. Upstream build systems. configure, make, install. Stasis keeps that workflow but replaces shell with Lua and cuts down what a recipe is allowed to do.</p>
+<p>KISS. Per-package recipes. Upstream build systems. configure, make, install. Stasis keeps that workflow but replaces shell with Lua.</p>
 
-<p>Oasis. Static musl userspace. Oasis uses samurai and Ninja-based build generation instead of the usual configure and make flow. Stasis keeps the static base but stays with the KISS workflow. configure, make, install. Both use Lua. Oasis generates Ninja manifests. Stasis drives configure and make.</p>
+<p>Oasis. Static musl userspace. Oasis uses samurai and Ninja-based build generation instead of the usual configure and make flow. Stasis keeps the static base. Both use Lua. Oasis generates Ninja manifests. Stasis is driven by make.</p>
 
-<p>Nix. Clean build environments. Fixed toolchain. The system builds itself from its own tools. Stasis wants the same end without the store model, derivations, its own language, or PATH/env hacks.</p>
+<p>Nix. Reproducible, deterministic builds. Stasis wants the same end without the store model, derivations, its own language, or PATH/env hacks.</p>
 
-<p>Artix. s6 for init and service supervision. No systemd. Stasis is closer to traditional Unix admin than Nix, and closer to GNU userland than Oasis or KISS. bash, coreutils, grep, sed, gawk, findutils, tar, make. Familiar tools. The base stays static.</p>
+<p>Artix. s6 for init and service supervision. No systemd. Traditional GNU userland. Stasis inherits all of this.</p>
+
+<p>Arch. The wiki and the AUR turn hobbyists into devs. Stasis commends the Arch Way in this regard and seeks to do likewise. Every Stasis user is a Linux distro developer by default.</p>
+
+<p>Debian. Frozen releases. Pinned versions. Security patches, not feature churn. The system does not change underneath you. Stasis aims to follow the same model.</p>
 
 <hr>
 
