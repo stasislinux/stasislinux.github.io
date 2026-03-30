@@ -69,13 +69,13 @@
 
 <p>KISS. Per-package recipes. Upstream build systems. configure, make, install. Stasis keeps that workflow but replaces shell with Lua.</p>
 
-<p>Oasis. Static musl userspace. Oasis uses samurai and Ninja-based build generation instead of the usual configure and make flow. Stasis keeps the static base. Both use Lua. Oasis generates Ninja manifests. Stasis is driven by make.</p>
+<p>Oasis. Static musl userspace. Oasis generates Ninja manifests through Lua. Stasis keeps the static base but stays with make and the conventional configure, make, install flow.</p>
 
 <p>Nix. Reproducible, deterministic builds. Stasis wants the same end without the store model, derivations, its own language, or PATH/env hacks.</p>
 
-<p>Artix. s6 for init and service supervision. No systemd. Traditional GNU userland. Stasis takes this direction from Artix.</p>
+<p>Artix. s6 for init and service supervision. Traditional GNU userland without systemd. Stasis takes this direction from Artix.</p>
 
-<p>Arch. The wiki and the AUR turn hobbyists into devs. Stasis commends the Arch Way in this regard and seeks to do likewise. Every Stasis user is a Linux distro developer by default.</p>
+<p>Arch. The wiki and the AUR turn hobbyists into developers. Stasis respects that tradition and wants users close to the build system rather than separated from it.</p>
 
 <p>Debian. Frozen releases. Pinned versions. Security patches, not feature churn. The system does not change underneath you. Stasis aims to follow the same model.</p>
 
@@ -83,13 +83,13 @@
 
 <h2 id="principles">First Principles</h2>
 
-<p>Simplicity. Static musl C binaries. Source-based builds. No package manager. No runtime shared libraries. No systemd. No logind. No udev. No D-Bus. No polkit. No PAM. No desktop environments. No dependency hell. Mutable state lives where it should. /etc, /home, /var. Anyone who can operate a standard Linux or Unix system can operate this one.</p>
+<p>Simplicity. Static musl C binaries. Source-based builds. No package manager. No runtime shared libraries. No systemd. No logind. No udev. No D-Bus. No polkit. No PAM. No desktop environments. Mutable state stays in /etc, /var, and /home. Administration should feel like a standard Unix system.</p>
 
-<p>Sovereignty. Radical simplicity leads to radical ownership. Drastic tradeoffs are made until one person can wrap their head around the whole thing. Stasis aims to be one of the few distributions a single person can own, maintain, and develop alone. No corporation. No team required. The operator understands the code. The operator owns the code. The code does not own the operator.</p>
+<p>Sovereignty. Stasis makes drastic tradeoffs so the whole system can be understood by one person. The operator should be able to understand it, maintain it, and change it without a corporation, a committee, or a priesthood.</p>
 
-<p>Decentralization and Resilience. Decentralized technology that scales wins. DNS. Email. IRC. Git. BitTorrent. These protocols survived because no single entity controls them. Stasis favors the same pattern. Centralized software like systemd is avoided. Every Stasis system comes with tooling to self-host all upstream sources. Most distributions die when their upstream dies. Stasis ships the tools to mirror every source tarball locally. Full rebuilds, airgapped installs, LAN bootstrapping. No internet required. i2p is on the horizon for censorship resilience. Stasis aims to be among the last distros standing.</p>
+<p>Decentralization and Resilience. DNS, email, IRC, Git, and BitTorrent endure because no one owns the whole field. Centralized software like systemd is harmful. Stasis ships the tooling to mirror upstream source tarballs locally, rebuild without network access, and bootstrap over a LAN or in an airgapped environment. i2p is a future direction for the same reason.</p>
 
-<p>Pragmatism. GNU/Linux x86_64 today. i386, MIPS, PowerPC32, and ARM(v4t+) are planned. GNU/Linux itself is pragmatism. GNU coreutils may be bloated but they are the most commonly found and familiar tools on the planet. Linux because Linus himself is the most famously pragmatic developer alive. GNU GRUB is the bootloader. Not elegant. Not slim. But it boots more hardware than anything else out there. Any future efforts by Canonical or Red Hat to lock down or gut the GRUB codebase reducing hardware support will be resisted. Easy access to binary blobs and firmware for hardware support without arcane methods is pragmatism. Self-righteous gatekeeping over firmware purity does not help the common man own and operate his computer.</p>
+<p>Pragmatism. GNU/Linux on x86_64 today. i386, MIPS, PowerPC32, and ARMv4t+ are planned. GNU userland is familiar, widely understood, and kept for pragmatic reasons. GRUB boots a broad range of hardware. Firmware and binary blobs remain available where hardware support depends on them. Purity that leaves ordinary hardware unusable is not a serious position.</p>
 
 <p>Versatility. A general purpose C/C++ operating system with Bash and Lua for scripting. The toolchain ships in the base system, so every install can build, modify, and rebuild itself. A distribution that cannot reproduce itself from its own tools depends on someone else's infrastructure to exist.</p>
 
@@ -107,13 +107,11 @@
 
 <h2 id="community">Community</h2>
 
-<p>The idea was that there would be no official community. Stasis should not need one. Then it became clear that a handful of GNU hooligans asking for help in #suckless or #kisslinux or #oasis is probably asking for pain. So it seems necessary to seed a first place.</p>
+<p>A handful of GNU hooligans asking for help in #suckless or #kisslinux or #oasis is probably asking for pain. So here is a first place.</p>
 
-<p><a href="irc://irc.efnet.org:6667/stasislinux">#stasislinux</a> on EFnet. No ChanServ. No NickServ. Nobody owns the channel. Nobody owns your name. You show up and you talk. If nobody is there, it does not exist. That is the point.</p>
+<p><a href="irc://irc.efnet.org:6667/stasislinux">#stasislinux</a> on EFnet. No ChanServ. No NickServ. Nothing is owned. You show up and you talk.</p>
 
-<p>In the future users will ideally form their own communities using the protocols listed under Decentralization and Resilience above.</p>
-
-<p>For now, no mailing lists, no forums, no pull requests, no issue trackers. IRC and direct email should be enough.</p>
+<p>No mailing lists, no forums, no pull requests, no issue trackers. IRC and direct email should be enough.</p>
 
 <p>Patches and security disclosures. <a href="mailto:anastasis@stasislinux.org">anastasis@stasislinux.org</a></p>
 
@@ -144,13 +142,13 @@
 
 <h2 id="legal">Legal</h2>
 
-<p>Stasis is source code and build logic. Nothing more. Not a consumer platform. Not a hosted service. Not a finished product. No installer. No ISO. No binary distribution. No telemetry. No accounts. No app store.</p>
+<p>Stasis is source code and build logic. It is not a platform, service, product, installer, binary distribution, or app store.</p>
 
 <p>Compliance is the responsibility of whoever ships a product built from it. Age verification, identity, app store, telecom, consumer protection, regional distribution. All of it.</p>
 
-<p>Stasis is not a car. It is the parts list, the workshop, and the manual. It is designed to function without the internet. The operator assembles the system to their own specification for their own lawful requirements.</p>
+<p>Stasis is not a car. It is the parts list, the workshop, and the manual. The operator assembles the system to their own specification for their own lawful requirements.</p>
 
-<p>This codebase is provided for research, study, and experimentation. Licensed under MIT, as is, no warranties. To the fullest extent permitted by law it is also published as expressive source code. Stasis is the work of one guy in a garage. Not a corporation, platform vendor, or compliance department.</p>
+<p>This codebase is provided for research, study, and experimentation under the MIT License, as is, without warranty. To the fullest extent permitted by law it is also published as expressive source code. Stasis is the work of one guy in a garage.</p>
 
 <hr>
 
