@@ -4,15 +4,15 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Stasis Linux</title>
-<meta name="description" content="Stasis is a traditional GNU/Linux distribution, setting sail by the skarnet lighthouse, built in the KISS tradition, navigating by Lua charts and steering toward the far shore of Oasis.">
+<meta name="description" content="Stasis is an experimental GNU/Linux distribution, setting sail by the skarnet lighthouse, built in the KISS tradition, navigating by Lua charts and steering toward the far shore of Oasis.">
 <meta property="og:title" content="Stasis Linux">
-<meta property="og:description" content="Stasis is a traditional GNU/Linux distribution, setting sail by the skarnet lighthouse, built in the KISS tradition, navigating by Lua charts and steering toward the far shore of Oasis.">
+<meta property="og:description" content="Stasis is an experimental GNU/Linux distribution, setting sail by the skarnet lighthouse, built in the KISS tradition, navigating by Lua charts and steering toward the far shore of Oasis.">
 <meta property="og:image" content="https://stasislinux.org/assets/logo_cartoon.webp">
 <meta property="og:url" content="https://stasislinux.org">
 <meta property="og:type" content="website">
 <meta name="twitter:card" content="summary">
 <meta name="twitter:title" content="Stasis Linux">
-<meta name="twitter:description" content="Stasis is a traditional GNU/Linux distribution, setting sail by the skarnet lighthouse, built in the KISS tradition, navigating by Lua charts and steering toward the far shore of Oasis.">
+<meta name="twitter:description" content="Stasis is an experimental GNU/Linux distribution, setting sail by the skarnet lighthouse, built in the KISS tradition, navigating by Lua charts and steering toward the far shore of Oasis.">
 <meta name="twitter:image" content="https://stasislinux.org/assets/logo_cartoon.webp">
 <link rel="icon" href="favicon.ico">
 <link rel="stylesheet" href="style.css">
@@ -41,7 +41,7 @@
 
 <main>
 
-<p class="subtitle"><b><a href="https://codeberg.org/sta_sis/stasis">Stasis</a></b> is a traditional GNU/Linux distribution, setting sail by the skarnet lighthouse, built in the KISS tradition, navigating by Lua charts and steering toward the far shore of Oasis.</p>
+<p class="subtitle"><b><a href="https://codeberg.org/sta_sis/stasis">Stasis</a></b> is an experimental GNU/Linux distribution, setting sail by the skarnet lighthouse, built in the KISS tradition, navigating by Lua charts and steering toward the far shore of Oasis.</p>
 
 <hr>
 
@@ -62,37 +62,10 @@
 
 <h2 id="lineage">Lineage</h2>
 
-<pre>
-                declarative / hermetic
-                         ^
-                         |
-                         |            Nix
-                         |
- mutable / dynamic  &lt;----+----&gt;  sealed / static
- conventional distro     |       artifact output
-                         |
-                         |                 Oasis
-                         |          Stasis
-                         |    KISS
-                         |
- Debian      Arch  Artix |
-                         v
-               traditional / direct admin
-</pre>
-
-<p>Stasis is a product of its influences.</p>
-
-<p>KISS. Per-package recipes. Upstream build systems. configure, make, install. Stasis keeps that workflow but replaces shell with Lua.</p>
-
-<p>Oasis. Static musl userspace. Oasis generates Ninja manifests through Lua. Stasis keeps the static base but stays with make and the conventional flow.</p>
-
-<p>Nix. Reproducible, deterministic builds. Stasis wants the same end without the store model, derivations, its own language, or PATH/env hacks.</p>
-
-<p>Artix. s6 for init and service supervision. Traditional GNU userland without systemd. Stasis takes this direction from Artix.</p>
-
-<p>Arch. The wiki and the AUR turn hobbyists into developers. Stasis respects that tradition and wants users close to the build system rather than separated from it.</p>
-
-<p>Debian. Frozen releases. Pinned versions. Security patches, not feature churn. The system does not change underneath you. Stasis aims to follow the same model.</p>
+<p>Stasis takes its workflow from KISS.</p>
+<p>Stasis takes its static base direction from Oasis.</p>
+<p>Stasis shares Nix's reproducibility goal without adopting the store model.</p>
+<p>Stasis takes s6 and anti-systemd direction from Artix.</p>
 
 <hr>
 
