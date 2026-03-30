@@ -75,6 +75,14 @@ nav a:hover {
   padding: 0.2rem 0;
 }
 
+.sidebar-status {
+  font-style: italic;
+  color: #666;
+  font-size: 0.75rem;
+  margin-top: auto;
+  padding-top: 1rem;
+}
+
 .subtitle { color: #666; text-align: center; }
 
 main {
@@ -148,6 +156,7 @@ footer p:first-child { font-style: italic; color: #555; margin-bottom: 0.3rem; }
   nav a:hover { background: #222; }
   aside h1 { color: #e0e0e0; }
   .sidebar-links { border-top-color: #333; }
+  .sidebar-status { color: #888; }
   .subtitle { color: #888; }
   h2 { color: #e0e0e0; font-weight: bold; }
   hr { border-top-color: #333; }
