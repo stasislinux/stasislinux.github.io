@@ -73,9 +73,17 @@
 
 <p><a href="irc://irc.efnet.org:6667/stasislinux">#stasislinux</a> on EFnet. No ChanServ. No NickServ. Just old school wild west IRC.</p>
 
-<p>No mailing lists, no forums, no pull requests, no issue trackers. IRC and direct email should be enough.</p>
+<p>No forums, no pull requests, no issue trackers, no infrastructure, no devops. IRC and email is enough.</p>
 
-<p>Patches and security disclosures. <a href="mailto:anastasis@stasislinux.org">anastasis@stasislinux.org</a></p>
+<p>Patches: <a href="mailto:patch@stasislinux.org">patch@stasislinux.org</a></p>
+
+<p>Security disclosures: <a href="mailto:security@stasislinux.org">security@stasislinux.org</a></p>
+
+<p>General inquiries: <a href="mailto:general@stasislinux.org">general@stasislinux.org</a></p>
+
+<p>Alternate i2p access is planned via a bridged IRC channel, official i2p git repo (codeberg becomes mirror), stasis upstream source tarballs served over i2p torrents, and eepsite. Consider using @i2pmail.org and i2p's SusiMail to reclaim control of the email protocols.</p>
+
+<p><i>i2p will become the primary network for this project. Dystopian surveillance and censorship are on the rise. Clearnet access stays available but is not primary.</i></p>
 
 <hr>
 
@@ -98,7 +106,87 @@
 
 <h2 id="readme">README</h2>
 
-<iframe src="README.txt" class="readme-frame"></iframe>
+<div class="readme-frame"><pre>
+STASIS
+======
+
+
+BUILDING
+--------
+
+Copy the templates and edit them.
+
+        cp config.lua.example config.lua
+        cp default.lua.example default.lua
+
+Run as normal user. Release escalates to root when needed.
+
+        make build       Build packages, assemble workspace/preview/.
+        make tests       Audit rootfs. Static linkage, purity, permissions.
+        make release     Two-stage chroot rebuild. Tarball in workspace-release/dist/.
+
+Release needs root for chroot and finalization. It escalates via su
+with the password from .env.
+
+        echo 'STASIS_ROOT_PASSWORD=yourpassword' > .env
+
+.env is gitignored.
+
+
+UPGRADING
+---------
+
+Stasis upgrades by rebuilding from source.
+
+        git pull # or bump versions and hashes in system/*/pkg.lua yourself
+        diff config.lua config.lua.example
+        diff default.lua default.lua.example
+        make build && make tests && make release
+
+Install the new release on target. Manual sysadmin step.
+
+
+FIRST-TIME INSTALL
+------------------
+
+From a running Linux system.
+
+        1. Clone the repo.
+        2. Edit config.lua and default.lua.
+        3. Set kernelConfig in config.lua to your hardware kernel config.
+        4. make build && make release
+        5. Extract the release tarball to the target disk.
+        6. Chroot in. Install GRUB.
+        7. Reboot.
+
+
+KIVOTOS
+-------
+
+*Subject to renaming and this section is not complete.
+
+Source tarball archive for offline and air-gapped builds. Downloads
+every source from system/*/pkg.lua into kivotos/&lt;commit&gt;/.
+
+        lua tools/kivotos.lua fetch $(git rev-parse HEAD)
+
+Each commit directory is a complete snapshot. Old snapshots coexist.
+Prune by removing directories.
+
+Serve over LAN.
+
+        lua tools/kivotos.lua serve [port]
+
+Directory listing on port 8080. Other machines download tarballs
+directly. SHA-256 verified regardless of source.
+
+
+ADDENDUM
+--------
+
+make image and make qemu are temporary targets. They will be removed
+when make release is the sole deliverable.
+</pre></div>
 
 <hr>
 
