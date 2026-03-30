@@ -24,7 +24,7 @@
   <a href="#" class="logo-link"><h1>Stasis Linux</h1></a>
   <nav>
     <a href="#compass">Compass</a>
-    <a href="#principles">Principles</a>
+    <a href="#lineage">Lineage</a>
     <a href="#credits">Credits</a>
     <a href="#community">Community</a>
     <a href="#ethics">Ethics</a>
@@ -46,6 +46,21 @@
 <hr>
 
 <h2 id="compass">Compass</h2>
+
+<p>Simplicity. Static musl C binaries. Source-based builds. No package manager. No runtime shared libraries. No systemd. No logind. No udev. No D-Bus. No polkit. No PAM. No desktop environments. Mutable state stays in /etc, /var, and /home. Administration should feel like a standard Unix system.</p>
+
+<p>Sovereignty. Stasis makes drastic tradeoffs so the whole system can be understood by one person. The operator should be able to understand it, maintain it, and change it alone if they have to.</p>
+
+<p>Decentralization and Resilience. DNS, email, IRC, Git, and BitTorrent endure because no one owns the whole field. Centralized software like systemd is harmful. Stasis ships the tooling to mirror upstream source tarballs locally, rebuild without network access, and bootstrap over a LAN or in an airgapped environment. i2p is a future direction for censorship resistance.</p>
+
+<p>Pragmatism. GNU/Linux on x86_64 today. i386, MIPS, PowerPC32, and ARMv4t+ are planned. GNU userland is familiar, widely understood, and kept for pragmatic reasons. GRUB boots a broad range of hardware. Firmware and binary blobs remain available where hardware support depends on them. Purity that leaves ordinary hardware unusable is not a serious position.</p>
+
+<p>Versatility. A general purpose C/C++ operating system with Bash and Lua for scripting. The toolchain ships in the base system, so every install can build, modify, and rebuild itself. A distribution that cannot reproduce itself from its own tools depends on someone else's infrastructure to exist. Stasis ships everything needed to do this offline and by default.</p>
+
+
+<hr>
+
+<h2 id="lineage">Lineage</h2>
 
 <pre>
                 declarative / hermetic
@@ -69,7 +84,7 @@
 
 <p>KISS. Per-package recipes. Upstream build systems. configure, make, install. Stasis keeps that workflow but replaces shell with Lua.</p>
 
-<p>Oasis. Static musl userspace. Oasis generates Ninja manifests through Lua. Stasis keeps the static base but stays with make and the conventional configure, make, install flow.</p>
+<p>Oasis. Static musl userspace. Oasis generates Ninja manifests through Lua. Stasis keeps the static base but stays with make and the conventional flow.</p>
 
 <p>Nix. Reproducible, deterministic builds. Stasis wants the same end without the store model, derivations, its own language, or PATH/env hacks.</p>
 
@@ -78,22 +93,6 @@
 <p>Arch. The wiki and the AUR turn hobbyists into developers. Stasis respects that tradition and wants users close to the build system rather than separated from it.</p>
 
 <p>Debian. Frozen releases. Pinned versions. Security patches, not feature churn. The system does not change underneath you. Stasis aims to follow the same model.</p>
-
-<hr>
-
-<h2 id="principles">First Principles</h2>
-
-<p>Simplicity. Static musl C binaries. Source-based builds. No package manager. No runtime shared libraries. No systemd. No logind. No udev. No D-Bus. No polkit. No PAM. No desktop environments. Mutable state stays in /etc, /var, and /home. Administration should feel like a standard Unix system.</p>
-
-<p>Sovereignty. Stasis makes drastic tradeoffs so the whole system can be understood by one person. The operator should be able to understand it, maintain it, and change it alone if they have to.</p>
-
-<p>Decentralization and Resilience. DNS, email, IRC, Git, and BitTorrent endure because no one owns the whole field. Centralized software like systemd is harmful. Stasis ships the tooling to mirror upstream source tarballs locally, rebuild without network access, and bootstrap over a LAN or in an airgapped environment. i2p is a future direction for censorship resistance.</p>
-
-<p>Pragmatism. GNU/Linux on x86_64 today. i386, MIPS, PowerPC32, and ARMv4t+ are planned. GNU userland is familiar, widely understood, and kept for pragmatic reasons. GRUB boots a broad range of hardware. Firmware and binary blobs remain available where hardware support depends on them. Purity that leaves ordinary hardware unusable is not a serious position.</p>
-
-<p>Versatility. A general purpose C/C++ operating system with Bash and Lua for scripting. The toolchain ships in the base system, so every install can build, modify, and rebuild itself. A distribution that cannot reproduce itself from its own tools depends on someone else's infrastructure to exist. Stasis ships everything needed to do this offline and by default.</p>
-
-<p>Read the <a href="https://suckless.org/philosophy/">suckless philosophy</a>.</p>
 
 <hr>
 
@@ -106,8 +105,6 @@
 <hr>
 
 <h2 id="community">Community</h2>
-
-<p>A handful of GNU hooligans asking for help in #suckless or #kisslinux or #oasis is probably asking for pain. So here is a first place.</p>
 
 <p><a href="irc://irc.efnet.org:6667/stasislinux">#stasislinux</a> on EFnet. No ChanServ. No NickServ. Just old school wild west IRC.</p>
 
