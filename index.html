@@ -16,18 +16,20 @@
 <meta name="twitter:image" content="https://stasislinux.org/assets/logo_cartoon.webp">
 <link rel="icon" href="favicon.ico">
 <link rel="stylesheet" href="style.css">
+<link rel="preload" href="assets/logo_oil.webp" as="image">
+<link rel="preload" href="assets/logo_canvas.webp" as="image">
+<link rel="preload" href="assets/logo_wave.webp" as="image">
 </head>
 <body>
 
 <aside>
-  <a href="#" class="logo-link"><img src="assets/logo_cartoon.webp" alt="Stasis" class="logo"></a>
+  <a href="#" class="logo-link" onclick="var l=this.querySelector('.logo'),s=['assets/logo_cartoon.webp','assets/logo_oil.webp','assets/logo_canvas.webp','assets/logo_wave.webp'],i=(s.indexOf(l.src.split('/').slice(-2).join('/'))+1)%s.length;l.src=s[i]"><img src="assets/logo_cartoon.webp" alt="Stasis" class="logo"></a>
   <a href="#" class="logo-link"><h1>Stasis Linux</h1></a>
   <nav>
     <a href="#compass">Compass</a>
     <a href="#lineage">Lineage</a>
     <a href="#community">Community</a>
     <a href="#ethics">Ethics</a>
-    <a href="#artwork">Artwork</a>
     <a href="#readme">README.txt</a>
     <a href="#legal">Legal</a>
     <a href="#license">License</a>
@@ -106,16 +108,6 @@
 <p>There is no code of conduct. Use common sense. Treat others how you want to be treated. The founder of Stasis tries to adhere to the <a href="https://sqlite.org/codeofethics.html">SQLite Code of Ethics</a> but imposes it on no one.</p>
 </div>
 
-<h2 id="artwork">Artwork</h2>
-<div class="content-inset">
-
-<div class="branding">
-  <a href="assets/logo_cartoon.webp" target="_blank"><img src="assets/logo_cartoon.webp" alt="Cartoon" loading="lazy"></a>
-  <a href="assets/logo_oil.webp" target="_blank"><img src="assets/logo_oil.webp" alt="Oil" loading="lazy"></a>
-  <a href="assets/logo_canvas.webp" target="_blank"><img src="assets/logo_canvas.webp" alt="Canvas" loading="lazy"></a>
-  <a href="assets/logo_wave.webp" target="_blank"><img src="assets/logo_wave.webp" alt="Wave" loading="lazy"></a>
-</div>
-</div>
 
 <h2 id="readme">README</h2>
 <div class="content-inset">
