@@ -66,7 +66,6 @@ nav a:hover {
   flex-direction: column;
   width: 100%;
   font-size: 0.8rem;
-  margin-top: auto;
   padding-top: 1rem;
   border-top: 1px dotted #999;
 }
@@ -75,11 +74,42 @@ nav a:hover {
   padding: 0.2rem 0;
 }
 
-.sidebar-status {
+.shoutbox {
+  width: 100%;
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  border: 1px dotted #999;
+  font-size: 0.75rem;
+  min-height: 0;
+}
+
+.shoutbox-title {
+  background: #eee;
+  padding: 0.2rem 0.4rem;
+  font-weight: bold;
+  font-size: 0.7rem;
+  text-transform: uppercase;
+  letter-spacing: 0.1em;
+  border-bottom: 1px dotted #999;
+}
+
+.shoutbox-scroll {
+  flex: 1;
+  overflow-y: auto;
+  padding: 0.4rem;
+}
+
+.shoutbox-scroll p {
+  margin-bottom: 0.4rem;
+  line-height: 1.4;
+}
+
+.shoutbox-status {
   font-style: italic;
   color: #666;
-  font-size: 0.75rem;
-  margin-top: 0.5rem;
+  font-size: 0.7rem;
+  padding-top: 0.5rem;
 }
 
 .subtitle { color: #666; text-align: center; }
@@ -194,7 +224,9 @@ footer p:first-child { font-style: italic; color: #555; margin-bottom: 0.3rem; }
   nav a:hover { background: #222; }
   aside h1 { color: #e0e0e0; }
   .sidebar-links { border-top-color: #555; }
-  .sidebar-status { color: #888; }
+  .shoutbox { border-color: #555; }
+  .shoutbox-title { background: #1a1a1a; border-bottom-color: #555; }
+  .shoutbox-status { color: #888; border-top-color: #555; }
   .subtitle { color: #888; }
   h2 { color: #e0e0e0; font-weight: bold; }
   h2::after { border-top-color: #555; }
@@ -225,6 +257,7 @@ footer p:first-child { font-style: italic; color: #555; margin-bottom: 0.3rem; }
   .logo { width: 80px; height: 80px; }
   aside h1 { font-size: 1.2rem; margin: 0; width: 100%; }
   nav { flex-direction: row; flex-wrap: wrap; justify-content: center; width: 100%; gap: 0 0.5rem; }
+  .shoutbox { flex: none; height: 25vh; width: 100%; }
   .sidebar-links {
     flex-direction: column;
     align-items: center;
