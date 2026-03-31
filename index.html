@@ -70,7 +70,7 @@
 <p>GNU/Linux on x86_64 only. That covers &gt; 90% of all desktops, laptops, and servers worldwide. Limiting scope gains focus. Linux because Linus himself is the most famously pragmatic developer alive. GNU coreutils may be bloated but they are the most commonly found and familiar tools on the planet. GRUB because nothing else boots more hardware. Easy access to binary blobs for hardware support is also pragmatism.</p>
 
 <div class="compass-heading">Versatility</div>
-<p>A general purpose system. C/C++ toolchain with Bash and Lua for scripting ships in the base system. Every install is a development environment.</p>
+<p>A general purpose system. C/C++ toolchain with Bash and Lua for scripting ships in the base system. Every system is a development environment.</p>
 </div>
 
 <h2 id="lineage">Lineage</h2>
@@ -158,11 +158,11 @@ Stasis upgrades by rebuilding from source.
         diff default.lua default.lua.example
         make build && make tests && make release
 
-Install the new release on target. Manual sysadmin step.
+Setup the new release on target. Manual sysadmin step.
 
 
-FIRST-TIME INSTALL
-------------------
+FIRST-TIME SETUP
+----------------
 
 From a running Linux system.
 
@@ -173,34 +173,6 @@ From a running Linux system.
         5. Extract the release tarball to the target disk.
         6. Chroot in. Install GRUB.
         7. Reboot.
-
-
-KIVOTOS
--------
-
-*Subject to renaming and this section is not complete.
-
-Source tarball archive for offline and air-gapped builds. Downloads
-every source from system/*/pkg.lua into kivotos/&lt;commit&gt;/.
-
-        lua tools/kivotos.lua fetch $(git rev-parse HEAD)
-
-Each commit directory is a complete snapshot. Old snapshots coexist.
-Prune by removing directories.
-
-Serve over LAN.
-
-        lua tools/kivotos.lua serve [port]
-
-Directory listing on port 8080. Other machines download tarballs
-directly. SHA-256 verified regardless of source.
-
-
-ADDENDUM
---------
-
-make image and make qemu are temporary targets. They will be removed
-when make release is the sole deliverable.
 </pre></div>
 </div>
 
