@@ -99,14 +99,51 @@ h2 {
   text-transform: uppercase;
   letter-spacing: 0.15em;
   margin-bottom: 0.8rem;
+  display: flex;
+  align-items: center;
+  gap: 0.8rem;
+}
+
+h2::after {
+  content: "";
+  flex: 1;
+  border-top: 1px dotted #999;
+}
+
+.compass-heading {
+  display: flex;
+  align-items: center;
+  gap: 0.8rem;
+  font-size: 0.85rem;
+  font-weight: bold;
+  color: #111;
+  margin: 1.2rem 0 0.5rem;
+}
+
+.compass-heading::before,
+.compass-heading::after {
+  content: "";
+  flex: 1;
+  border-top: 1px dotted #999;
+}
+
+.content-inset {
+  padding: 0 2rem;
 }
 
 p { margin-bottom: 0.8rem; }
 
 hr {
   border: none;
-  border-top: 1px solid #ddd;
   margin: 1.5rem 0;
+  text-align: center;
+  line-height: 1;
+}
+
+hr::after {
+  content: "\26F5";
+  color: #999;
+  font-size: 3rem;
 }
 
 pre {
@@ -160,6 +197,9 @@ footer p:first-child { font-style: italic; color: #555; margin-bottom: 0.3rem; }
   .sidebar-status { color: #888; }
   .subtitle { color: #888; }
   h2 { color: #e0e0e0; font-weight: bold; }
+  h2::after { border-top-color: #555; }
+  .compass-heading { color: #e0e0e0; }
+  .compass-heading::before, .compass-heading::after { border-top-color: #555; }
   hr { border-top-color: #333; }
   pre { background: #1a1a1a; }
   .readme-frame { border-color: #333; background: #1a1a1a; }
