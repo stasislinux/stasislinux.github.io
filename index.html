@@ -101,28 +101,53 @@
 
 <h2 id="readme">README</h2>
 <div class="content-inset">
-
 <div class="readme-frame"><pre>
 STASIS
 ======
 
 
 BUILDING
---------
+========
 
 Copy the templates and edit them.
 
         cp config.lua.example config.lua
         cp default.lua.example default.lua
 
-Run as normal user. Release escalates to root when needed.
+Run the pipeline.
 
-        make build       Build packages, assemble workspace/preview/.
-        make tests       Audit rootfs. Static linkage, purity, permissions.
-        make release     Two-stage chroot rebuild. Tarball in workspace-release/dist/.
+        make build                  # build packages, assemble rootfs into workspace/preview
+        make tests                  # audit the rootfs for linkage, permissions, purity
+        make release                # two stage chroot rebuild, tarball to workspace-release-stage-b/dist
 
-Release needs root for chroot and finalization. It escalates via su
-with the password from .env.
+make build writes workspace/preview. make release writes
+workspace-release-stage-a/preview and workspace-release-stage-b/preview,
+then produces the release tarball at workspace-release-stage-b/dist.
+
+Think of the three workspaces as dev, staging, and production.
+
+        workspace                    dev
+        workspace-release-stage-a    staging
+        workspace-release-stage-b    production
+
+Each stage proves one thing.
+
+Dev proves the graph bootstraps from source on your current machine.
+On a glibc host, only the minimal profile is trusted for make build.
+Staging proves the system rebuilds in musl chroot without host leakage.
+Production proves the rebuilt system can rebuild itself again from a
+clean workspace.
+
+In practice you rarely need to look inside these directories. Edit
+config.lua, default.lua, or system/*/pkg.lua and run through the make
+commands. All workspace directories are gitignored. rm -rf workspace*
+gives a clean slate.
+
+Both release stages clear build and preview on each run. Source tarballs
+stay cached.
+
+Release needs root for mount, chroot, and finalization. It escalates via
+su and reads STASIS_ROOT_PASSWORD from .env.
 
         echo 'STASIS_ROOT_PASSWORD=yourpassword' > .env
 
@@ -130,30 +155,39 @@ with the password from .env.
 
 
 UPGRADING
----------
+=========
 
 Stasis upgrades by rebuilding from source.
 
-        git pull # or bump versions and hashes in system/*/pkg.lua yourself
+        git pull
         diff config.lua config.lua.example
         diff default.lua default.lua.example
-        make build && make tests && make release
+        make build
+        make tests
+        make release
 
-Setup the new release on target. Manual sysadmin step.
+Install the new release on target as a manual sysadmin step. More
+tooling is needed here and is planned, to make this safer.
 
 
-FIRST-TIME SETUP
-----------------
+FIRST TIME INSTALL
+==================
 
-From a running Linux system.
+Start from a running Linux system. A musl Linux distro is recommended.
+If using a glibc distro, only the minimal profile is known to work with
+make build, due to host contamination. The goal is to get a minimal
+make build and make release working, migrate that to a real disk, then
+add more packages and iterate further on the running stasis system.
 
         1. Clone the repo.
         2. Edit config.lua and default.lua.
-        3. Set kernelConfig in config.lua to your hardware kernel config. Ensure everything is baked in with no usage of modules. Only static kernels are supported.
-        4. make build && make release
-        5. Extract the release tarball to the target disk.
-        6. Chroot in. Setup GRUB.
-        7. Reboot.
+        3. Set kernelConfig in config.lua for your hardware.
+        4. make build
+        5. make tests
+        6. make release
+        7. Extract the release tarball to target disk.
+        8. Chroot in and setup GRUB.
+        9. Reboot.
 </pre></div>
 </div>
 
