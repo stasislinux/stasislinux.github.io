@@ -144,6 +144,13 @@ config.lua, default.lua, or system/*/pkg.lua and run through the make
 commands. All workspace directories are gitignored. rm -rf workspace*
 gives a clean slate.
 
+make build is cached. Only packages whose inputs changed get rebuilt,
+so iterating on a single recipe is fast. Editing config.lua or
+stasis.lua invalidates the cache for every package, because build
+flags or engine behavior could affect any output. After a trivial
+edit like fixing a comment, run lua tools/rekey-cache.lua before the
+next build to skip the full rebuild.
+
 Both release stages clear build and preview on each run. Source tarballs
 stay cached.
 
