@@ -76,7 +76,7 @@
 <h2 id="software">Software</h2>
 <div class="content-inset">
 
-<p>Every binary is statically linked against musl. These are the defaults. What actually ships in your rootfs tarball is configurable via <a id="config-link" href="https://codeberg.org/sta_sis/stasis/src/branch/master/config.lua.example">config.lua</a>, where you can include software from extra, exclude from base, and configure hostname, timezone, locale, keymap, root password, kernel params, kernel .config, filesystem, networking, wifi, DNS, services, TTYs, CFLAGS, LTO, etc.</p>
+<p>Every binary is statically linked against musl. These are the defaults. What actually ships in your rootfs tarball is configurable via <a href="https://codeberg.org/sta_sis/stasis/src/branch/master/config.lua.example">config.lua</a>, where you can include software from extra, exclude from base, and configure hostname, timezone, locale, keymap, root password, kernel params, kernel .config, filesystem, networking, wifi, DNS, services, TTYs, CFLAGS, LTO, etc.</p>
 
 <div class="compass-heading">Base</div>
 
@@ -282,59 +282,6 @@ add more packages and iterate further on the running stasis system.
 
 </main>
 
-<style>
-.config-hover {
-  display: none;
-  position: absolute;
-  width: 880px;
-  max-height: 520px;
-  overflow-y: auto;
-  background: #f5f5f5;
-  border: 1px solid #999;
-  padding: 0.6rem;
-  font-family: monospace;
-  font-size: 0.7rem;
-  line-height: 1.5;
-  white-space: pre-wrap;
-  z-index: 100;
-  box-shadow: 2px 2px 8px rgba(0,0,0,0.15);
-}
-@media (prefers-color-scheme: dark) {
-  .config-hover { background: #1a1a1a; border-color: #555; color: #c0c0c0; }
-}
-@media (max-width: 700px) {
-  .config-hover { display: none !important; }
-}
-</style>
-
-<script>
-(function() {
-  var link = document.getElementById('config-link');
-  var box = document.createElement('div');
-  box.className = 'config-hover';
-  box.textContent = "-- config.lua\n--\n-- Preconfigures the release tarball so the OS boots ready to go. Selects which\n-- packages to include, then generates the same /etc/ files you would write by\n-- hand during a manual Arch install. Locale, timezone, keymap, hostname, DNS,\n-- root password, bootloader, console, etc.\n--\n-- Edit this file, then rebuild with: make build && make tests\nreturn {\n  hostname       = \"stasis\",       -- /etc/hostname, /etc/hosts\n  timezone       = \"UTC\",          -- /etc/localtime symlink and TZ env var, e.g. \"UTC\" or \"America/New_York\".\n  locale         = \"en_US.UTF-8\",  -- /etc/locale.conf LANG. musl treats all .UTF-8 locales as C with UTF-8 encoding.\n  keymap         = \"us\",           -- /etc/vconsole.conf KEYMAP, e.g. \"us\", \"de\", \"fr\". read by loadkeys.\n\n  -- /etc/shadow. Generate with: openssl passwd -6\n  rootPasswordHash = \"$6$...\",\n  rootShell      = \"/bin/bash\",    -- /etc/passwd shell field for root\n  editor         = \"/bin/vis\",     -- /etc/profile EDITOR export\n  pager          = \"/bin/less\",    -- /etc/profile PAGER export\n\n  -- Kernel and bootloader.\n  -- When false, the tarball is a rootfs only, like a Gentoo stage3,\n  -- and you provide your own kernel and bootloader or EFI stub.\n  -- Setting false adds linux or grub to the packages.exclude table.\n  kernel         = true,           -- build and install the Linux kernel\n  bootloader     = true,           -- build and install GRUB\n  -- kernelParams is the kernel command line, written verbatim to\n  -- /etc/default/grub (GRUB_CMDLINE_LINUX) and the static grub.cfg.\n  -- Only used when kernel and bootloader are true.\n  kernelParams   = \"root=/dev/vda1 rw init=/etc/s6-linux-init/current/bin/init console=ttyS0 console=tty0\",\n  kernelConfig   = nil, -- path to custom kernel .config, nil uses QEMU virt default\n\n  -- Filesystem. Written to /etc/fstab.\n  rootDevice     = \"/dev/vda1\",\n  rootFsType     = \"ext4\",\n\n  -- Whether s6-boot generates networking services at boot. When true,\n  -- dhcpcd starts as a supervised longrun with network-ready and mount-net\n  -- oneshots. When false, the system boots with no networking. Does not\n  -- affect whether networking binaries are built.\n  network        = true,\n  nameservers    = { \"1.1.1.1\", \"2606:4700:4700::1111\" },  -- /etc/resolv.conf nameserver lines\n  dhcpDns        = false,          -- when true, dhcpcd updates /etc/resolv.conf from DHCP/RA.\n  -- When true, iwd starts as an s6 service. No iwctl, dbus is patched out.\n  -- Scan for networks with: iw dev wlan0 scan | grep SSID\n  -- Add networks with: printf 'pass' | iwd_passphrase SSID > /var/lib/iwd/SSID.psk\n  -- iwd auto-connects when it sees a known network.\n  wifi           = false,\n\n  -- System daemons. When true, the s6 service starts at boot.\n  acpid          = true,           -- ACPI event daemon, handles power button\n  openntpd       = true,           -- openntpd time sync\n  dcron          = true,           -- dcron scheduled tasks\n  dropbear       = true,           -- dropbear SSH server\n\n  -- Console and TTY settings.\n  -- earlyGetty is a rescue console started before all other services.\n  -- ttys lists the gettys started by s6-rc after boot. Six virtual consoles\n  -- is the standard Linux default. ttyS0 gives a serial login.\n  earlyGetty     = \"tty12\",\n  ttys = {\n    { device = \"tty1\",  type = \"linux\" },\n    { device = \"tty2\",  type = \"linux\" },\n    { device = \"tty3\",  type = \"linux\" },\n    { device = \"tty4\",  type = \"linux\" },\n    { device = \"tty5\",  type = \"linux\" },\n    { device = \"tty6\",  type = \"linux\" },\n    { device = \"ttyS0\", type = \"vt100\" },\n  },\n\n  -- Package selection. See default.lua for what is in base vs extra.\n  -- \"base\" boots, gets internet, rebuilds itself from source.\n  -- \"full\" builds every package in the system/ catalog.\n  -- Start with \"base\" and add what you need via include.\n  -- If a package appears in both include and exclude, exclude wins.\n  packages = {\n    profile = \"base\",\n    include = {},\n    exclude = {},\n  },\n\n  -- Global build flags applied to every package. Recipes may extend these with\n  -- $CFLAGS/$LDFLAGS or override them entirely. LTO is opt in globally or\n  -- per package in pkg.lua.\n  build = {\n    jobs   = nil,        -- parallel make jobs, nil uses all cores\n    static = { cflags = \"-Os -fPIE -pipe -march=x86-64 -mtune=generic -Werror=implicit-function-declaration\", ldflags = \"-s -static-pie\" },\n    lto    = { enable = false, ar = \"gcc-ar\", ranlib = \"gcc-ranlib\" },\n  },\n}";
-  document.body.appendChild(box);
-
-  var hideTimer = null;
-
-  function show() {
-    clearTimeout(hideTimer);
-    var rect = link.getBoundingClientRect();
-    box.style.left = rect.left + window.scrollX + 'px';
-    box.style.top = rect.bottom + window.scrollY + 'px';
-    box.style.display = 'block';
-  }
-
-  function hideDelayed() {
-    hideTimer = setTimeout(function() { box.style.display = 'none'; }, 150);
-  }
-
-  link.addEventListener('mouseenter', show);
-  link.addEventListener('mouseleave', hideDelayed);
-  box.addEventListener('mouseenter', function() { clearTimeout(hideTimer); });
-  box.addEventListener('mouseleave', hideDelayed);
-})();
-</script>
 
 </body>
 </html>
