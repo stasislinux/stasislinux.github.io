@@ -25,15 +25,17 @@
   <a href="#" class="logo-link"><h1>Stasis Linux</h1></a>
   <nav>
     <a href="#compass">Compass</a>
+    <a href="#software">Software</a>
+    <a href="#readme">README.txt</a>
     <a href="#lineage">Lineage</a>
     <a href="#community">Community</a>
-    <a href="#readme">README.txt</a>
     <a href="#legal">Legal</a>
     <a href="#license">License</a>
   </nav>
   <div class="shoutbox">
     <div class="shoutbox-title">News</div>
     <div class="shoutbox-scroll">
+      <p><b>2026-04-03</b> Steadily adding more software as shown by the software section, and weighing options about graphical. There's at least 3 ways to do it. Kiss style. Oasis/Derive style. Bolt-on /nix. Or something else I haven't thought of yet. Not in a big hurry to solve graphical. More interested currently in improving the state of tools/ and documentation.</p>
       <p><b>2026-04-01</b> Added many pkgs to system/ so the full getty-based non graphical flow is now in-place: users can now use text browsers w3m or emacs eww, use text editors vis/mg/neovim/emacs, use irc with catgurl or emacs, use email with neomutt or emacs, and watch movies with mpv video on the framebuffer via drm and sound via alsa. At this point, what remains to do is mostly profile refinement, documentation, improve upgrade tooling, improve source management tooling and chart some paths to obtaining a modern-ish a graphical stack.</p>
       <p><b>2026-03-30</b> Spent quite a bit of time setting the roadmap in the compass section. Currently working on sinit to s6 migration..</p>
       <p><b>2026-03-30</b> Hello World</p>
@@ -71,34 +73,46 @@
 <p>A general purpose system. C/C++ toolchain with Bash and Lua for scripting ships in the base system. Every system is a development environment.</p>
 </div>
 
-<h2 id="lineage">Lineage</h2>
+<h2 id="software">Software</h2>
 <div class="content-inset">
 
-<p>With respect and thanks to the projects and traditions that made this possible.</p>
+<p>Every binary is statically linked against musl. These are the defaults. What actually ships in your rootfs tarball is configurable via <a href="https://codeberg.org/sta_sis/stasis/src/branch/master/config.lua.example">config.lua</a>, where you can include software from extra, exclude from base, and configure hostname, timezone, locale, keymap, root password, kernel params, kernel .config, filesystem, networking, wifi, DNS, services, TTYs, CFLAGS, LTO, etc.</p>
 
-<p>sta.li / suckless / KISS / Oasis / skarnet / musl / GNU / Linux</p>
+<div class="compass-heading">Base</div>
 
-<p>These projects have all influenced this project in one way or another.</p>
+<div class="pkg-cat">Boot / Kernel / Init</div>
+<div class="pkg-list">
+  <span>rootfs-layout</span><span>grub</span><span>linux</span><span>skalibs</span><span>execline</span><span>s6</span><span>s6-linux-init</span><span>s6-rc</span><span>s6-boot</span><span>s6-linux-utils</span><span>s6-portable-utils</span>
 </div>
 
-<h2 id="community">Community</h2>
-<div class="content-inset">
-
-<p><a href="irc://irc.efnet.org:6667/stasislinux">#stasislinux</a> on EFnet. No ChanServ. No NickServ. Just old school wild west IRC.</p>
-
-<p>No mailing lists, no forums, no pull requests, no issue trackers, no infrastructure, no devops. IRC or email direct is enough.</p>
-
-<p>Patches: <a href="mailto:patch@stasislinux.org">patch@stasislinux.org</a></p>
-
-<p>Security disclosures: <a href="mailto:security@stasislinux.org">security@stasislinux.org</a></p>
-
-<p>General inquiries: <a href="mailto:general@stasislinux.org">general@stasislinux.org</a></p>
-
-<p>Alternate i2p access is planned via a bridged IRC channel, official i2p git repo (codeberg becomes mirror), stasis upstream source tarballs served over i2p torrents, and eepsite. Consider using @i2pmail.org and i2p's SusiMail to reclaim control of the email protocols.</p>
-
-<p><i>i2p will become the primary network for this project. Dystopian surveillance and censorship are on the rise. Clearnet access stays available but is not primary.</i></p>
+<div class="pkg-cat">Services</div>
+<div class="pkg-list">
+  <span>mdevd</span><span>dhcpcd</span><span>eiwd</span><span>acpid</span><span>openntpd</span><span>dcron</span><span>dropbear</span>
 </div>
 
+<div class="pkg-cat">Toolchain</div>
+<div class="pkg-list">
+  <span>musl-cross-make</span><span>make</span><span>m4</span><span>flex</span><span>bison</span><span>bc</span><span>elfutils</span>
+</div>
+
+<div class="pkg-cat">Userland</div>
+<div class="pkg-list">
+  <span>bash</span><span>coreutils</span><span>sed</span><span>gnugrep</span><span>findutils</span><span>gawk</span><span>diffutils</span><span>patch</span><span>which</span><span>file</span><span>less</span><span>mandoc</span><span>procps-ng</span><span>shadow</span><span>util-linux</span><span>e2fsprogs</span><span>kbd</span><span>iproute2</span><span>iw</span><span>iptables</span><span>gnu-netcat</span><span>inetutils</span><span>curl</span><span>git</span><span>rsync</span><span>gtar</span><span>bzip2</span><span>xz</span><span>lzip</span><span>pigz</span><span>ed</span><span>mg</span><span>vis</span><span>lua</span><span>libressl</span><span>zlib</span><span>certs</span><span>ncurses</span><span>libc-tools</span><span>libcap</span><span>libnl</span><span>libtermkey</span><span>lpeg</span><span>tzdata</span>
+</div>
+
+<div class="compass-heading">Extra</div>
+<div class="pkg-list">
+  <span>kmod</span><span>darkhttpd</span><span>socat</span><span>wireguard-tools</span><span>expat</span><span>unbound</span><span>nsd</span><span>catgirl</span><span>screen</span><span>libevent</span><span>alsa-lib</span><span>boehm-gc</span><span>freetype</span><span>fribidi</span><span>libdrm</span><span>gmp</span><span>libtasn1</span><span>libass</span><span>nettle</span><span>libplacebo</span><span>gnutls</span><span>luajit</span><span>cmake</span><span>libxml2</span><span>tmux</span><span>alsa-utils</span><span>neomutt</span><span>ffmpeg</span><span>w3m</span><span>neovim</span><span>mpv</span><span>emacs</span><span>libtorrent</span><span>rtorrent</span><span>boost</span><span>i2pd</span><span>mpfr</span><span>gdb</span><span>strace</span><span>efivar</span><span>efibootmgr</span><span>btrfs-progs</span><span>unzip</span><span>nginx</span>
+</div>
+
+<div class="compass-heading">/sucks</div>
+<p>Non-static software available in ./tools/extra, installs to /sucks</p>
+<p>jre-bin, i2p-bin, yt-dlp-bin</p>
+
+<div class="compass-heading">Are we desktop yet?</div>
+<p>Not yet. Current focus is TTY and CLI based workflows while getting the core tooling and system to stable. Text editors, browsers, IRC, email, and framebuffer video playback *should* all work today.</p>
+
+</div>
 
 <h2 id="readme">README</h2>
 <div class="content-inset">
@@ -197,6 +211,34 @@ add more packages and iterate further on the running stasis system.
         8. Chroot in and setup GRUB.
         9. Reboot.
 </pre></div>
+</div>
+
+<h2 id="lineage">Lineage</h2>
+<div class="content-inset">
+
+<p>With respect and thanks to the projects and traditions that made this possible.</p>
+
+<p>sta.li / suckless / KISS / Oasis / skarnet / musl / GNU / Linux</p>
+
+<p>These projects have all influenced this project in one way or another.</p>
+</div>
+
+<h2 id="community">Community</h2>
+<div class="content-inset">
+
+<p><a href="irc://irc.efnet.org:6667/stasislinux">#stasislinux</a> on EFnet. No ChanServ. No NickServ. Just old school wild west IRC.</p>
+
+<p>No mailing lists, no forums, no pull requests, no issue trackers, no infrastructure, no devops. IRC or email direct is enough.</p>
+
+<p>Patches: <a href="mailto:patch@stasislinux.org">patch@stasislinux.org</a></p>
+
+<p>Security disclosures: <a href="mailto:security@stasislinux.org">security@stasislinux.org</a></p>
+
+<p>General inquiries: <a href="mailto:general@stasislinux.org">general@stasislinux.org</a></p>
+
+<p>Alternate i2p access is planned via a bridged IRC channel, official i2p git repo (codeberg becomes mirror), stasis upstream source tarballs served over i2p torrents, and eepsite. Consider using @i2pmail.org and i2p's SusiMail to reclaim control of the email protocols.</p>
+
+<p><i>i2p will become the primary network for this project. Dystopian surveillance and censorship are on the rise. Clearnet access stays available but is not primary.</i></p>
 </div>
 
 <h2 id="legal">Legal</h2>

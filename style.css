@@ -173,6 +173,20 @@ h2::after {
   padding: 0 2rem;
 }
 
+.pkg-cat {
+  font-weight: bold;
+  color: #111;
+  font-size: 0.8rem;
+  margin: 0.8rem 0 0.2rem;
+}
+
+.pkg-list {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(140px, 1fr));
+  font-size: 0.75rem;
+  line-height: 1.6;
+}
+
 p { margin-bottom: 0.8rem; }
 
 hr {
@@ -244,6 +258,7 @@ footer p:first-child { font-style: italic; color: #555; margin-bottom: 0.3rem; }
   h2::after { border-top-color: #555; }
   .compass-heading { color: #e0e0e0; }
   .compass-heading::before, .compass-heading::after { border-top-color: #555; }
+  .pkg-cat { color: #e0e0e0; }
   hr { border-top-color: #333; }
   pre { background: #1a1a1a; }
   .readme-frame { border-color: #333; background: #1a1a1a; }
