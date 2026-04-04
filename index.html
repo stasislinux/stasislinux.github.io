@@ -76,7 +76,7 @@
 <h2 id="software">Software</h2>
 <div class="content-inset">
 
-<p>Every binary is statically linked against musl. These are the defaults. What actually ships in your rootfs tarball is configurable via <a href="https://codeberg.org/sta_sis/stasis/src/branch/master/config.lua.example">config.lua</a>, where you can include software from extra, exclude from base, and configure hostname, timezone, locale, keymap, root password, kernel params, kernel .config, filesystem, networking, wifi, DNS, services, TTYs, CFLAGS, LTO, etc.</p>
+<p>Every binary is statically linked against musl. These are the defaults. What actually ships in your rootfs tarball is configurable via <a id="config-link" href="https://codeberg.org/sta_sis/stasis/src/branch/master/config.lua.example">config.lua</a>, where you can include software from extra, exclude from base, and configure hostname, timezone, locale, keymap, root password, kernel params, kernel .config, filesystem, networking, wifi, DNS, services, TTYs, CFLAGS, LTO, etc.</p>
 
 <div class="compass-heading">Base</div>
 
@@ -281,6 +281,63 @@ add more packages and iterate further on the running stasis system.
 </footer>
 
 </main>
+
+<style>
+.config-hover {
+  display: none;
+  position: absolute;
+  width: 520px;
+  max-height: 400px;
+  overflow-y: auto;
+  background: #f5f5f5;
+  border: 1px solid #999;
+  padding: 0.6rem;
+  font-family: monospace;
+  font-size: 0.7rem;
+  line-height: 1.5;
+  white-space: pre-wrap;
+  z-index: 100;
+  box-shadow: 2px 2px 8px rgba(0,0,0,0.15);
+}
+@media (prefers-color-scheme: dark) {
+  .config-hover { background: #1a1a1a; border-color: #555; color: #c0c0c0; }
+}
+</style>
+
+<script>
+(function() {
+  var link = document.getElementById('config-link');
+  var box = document.createElement('div');
+  box.className = 'config-hover';
+  box.textContent = 'Loading...';
+  document.body.appendChild(box);
+
+  var content = null;
+  var fetching = false;
+
+  function load() {
+    if (content !== null || fetching) return;
+    fetching = true;
+    fetch('https://codeberg.org/sta_sis/stasis/raw/branch/master/config.lua.example')
+      .then(function(r) { return r.text(); })
+      .then(function(t) { content = t; box.textContent = t; })
+      .catch(function() { content = ''; box.textContent = 'Failed to load config.lua'; });
+  }
+
+  link.addEventListener('mouseenter', function(e) {
+    load();
+    if (content !== null) box.textContent = content;
+    var rect = link.getBoundingClientRect();
+    box.style.left = rect.left + window.scrollX + 'px';
+    box.style.top = rect.bottom + window.scrollY + 4 + 'px';
+    box.style.display = 'block';
+  });
+
+  link.addEventListener('mouseleave', function() {
+    box.style.display = 'none';
+  });
+})();
+</script>
 
 </body>
 </html>
